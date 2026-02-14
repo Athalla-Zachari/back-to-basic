@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&display=swap');
+
+:root {
+  --my-violet: #5A56BF;
+  --my-superviolet: #2f2b9a;
+  --my-secondviolet: #8878BF;
+  --my-pink: #D8B0D9;
+  --my-velvet: #A65D6A;
+  --my-compliment: #F2D2B6;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f0f2f5;
+  color: var(--my-violet);
+  line-height: 1.5;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: whitesmoke;
+  height: 10vh;
+  padding: 5px 15px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 555;
+}
+
+.buffer{
+  height: 10vh;
+  display: flex;
+  justify-items: center;
+}
+
+header .toggle-btn {
+  background: none;
+  cursor: pointer;
+  color: var(--my-superviolet);
+  font-size: 25px;
+}
+
+header .toggle-btn:hover{
+  background: none;
+}
+
+header .searchbar {
+  background-color: gray;
+  width: 50%;
+}
+
+.find-book {
+  display: flex;
+  box-shadow: none;
+  background-color: cyan;
+  padding: 0px;
+  width: 50%;
+}
+
+#searchBook {
+  display: flex;
+  width: 100%;
+}
+
+#searchBook input {
+  border-radius: 5px 0px 0px 5px;
+}
+
+#searchBook button {
+  border-radius: 0px 5px 5px 0px;
+}
+
+header .tools {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 30px;
+  color: gray;
+  text-decoration: none;
+}
+
+header .tools i {
+  transition: transform 0.5s ease-in-out;
+}
+
+header .tools:hover i {
+  transform: rotate(180deg);
+}
+
+main {
+  /* background-color: cyan; */
+  width: 100%;
+  margin: 0 auto;
+  padding: 0px 0px;
+  gap: 20px;
+  color: var(--my-violet);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+section {
+  /* background-color: cyan; */
+  padding: 0px 20px;
+  border-radius: 5px;
+  /* box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); */
+}
+
+.add-new {
+  position: fixed;
+  top: 0;
+  left: -300px; /* Sembunyi di kiri */
+  width: 300px;
+  height: 100%;
+  border-radius: 0px;
+  background: whitesmoke;
+  z-index: 2000; /* Lebih tinggi dari Navbar */
+  transition: 0.3s ease;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.add-new.active {
+  left: 0; /* Muncul menutupi navbar */
+}
+
+.buffer button {
+  background: none;
+  color: var(--my-superviolet);
+  padding: 0px;
+  font-size: x-large;
+  transition: 0.3s;
+}
+.buffer button:hover{
+  background: none;
+  color: var(--my-violet);
+}
+
+h2 {
+  color: var(--my-violet);
+  margin-bottom: 15px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+}
+
+form div {
+  margin-bottom: 15px;
+}
+
+.container{
+  width: 90%;
+  margin: 0px 20px;
+}
+
+.container .shelf-a,
+.container .shelf-b{
+  margin: 20px 0px 0px 0px;
+}
+
+label {
+  display: block;
+  font-weight: 500;
+  font-size: medium;
+  margin-bottom: 5px;
+  color: var(--my-secondviolet);
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+#bookFormIsComplete {
+  width: auto;
+  display: inline-block;
+  margin-right: 10px;
+  transform: scale(1.2);
+}
+
+form div:has(#bookFormIsComplete) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+label[for="bookFormIsComplete"] {
+  display: inline-block;
+  margin-bottom: 0;
+}
+
+button {
+  cursor: pointer;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--my-superviolet);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+[data-testid="bookItem"] button {
+  background-color: var(--my-pink);
+  margin-right: 7px;
+  /* Opsional: Biar ada jarak antar tombol */
+}
+
+button:hover {
+  background-color: var(--my-violet);
+}
+
+#bookFormSubmit {
+  width: 100%;
+  background-color: var(--my-superviolet);
+  margin-top: 10px;
+  padding: 15px 3px;
+}
+
+.book-item {
+  /* border: 1px solid #e0e0e0; */
+  padding: 15px;
+  /* border-radius: 8px; */
+  margin-bottom: 15px;
+  background-color: #fafafa;
+}
+
+.book-item p {
+  font-size: smaller;
+}
